@@ -1,0 +1,409 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Movie List Sidebar */
+.movie-list-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 2px solid #e63946;
+}
+
+.movie-list-sidebar h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #4ecdc4;
+    text-align: center;
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 10px;
+}
+
+.movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.movie-item {
+    background: rgba(30, 30, 46, 0.6);
+    padding: 12px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+}
+
+.movie-item:hover {
+    background: rgba(78, 205, 196, 0.2);
+    transform: translateX(5px);
+    border-left: 3px solid #4ecdc4;
+}
+
+.movie-item-title {
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.movie-item-info {
+    font-size: 0.8rem;
+    color: #dfe6e9;
+    opacity: 0.8;
+}
+
+/* Scrollbar styling */
+.movie-list-sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.movie-list-sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.movie-list-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.movie-list-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.container {
+    text-align: center;
+    width: calc(100% - 280px);
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: 140px;
+    padding: 20px;
+}
+
+.username-box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: left;
+    min-width: 250px;
+    border: 2px solid #457b9d;
+}
+
+.username-box label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.username-box input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.username-box textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    min-height: 120px;
+    resize: vertical;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.divider {
+    text-align: center;
+    margin: 15px 0;
+    color: #4ecdc4;
+    font-weight: bold;
+    position: relative;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: rgba(78, 205, 196, 0.3);
+}
+
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
+
+.username-box button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #457b9d 0%, #1d3557 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.username-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(69, 123, 157, 0.5);
+    background: linear-gradient(135deg, #5a9ec2 0%, #2a4a6e 100%);
+}
+
+.username-box button:active {
+    transform: translateY(0);
+}
+
+.status-message {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    min-height: 20px;
+    color: #4ecdc4;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.wheel-container {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    margin: 0 auto 30px;
+}
+
+.wheel-pointer {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #ff6b6b;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+#wheelCanvas {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+}
+
+.spin-button {
+    background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
+    letter-spacing: 2px;
+}
+
+.spin-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(230, 57, 70, 0.6);
+    background: linear-gradient(135deg, #ff4757 0%, #d62839 100%);
+}
+
+.spin-button:active {
+    transform: translateY(0);
+}
+
+.spin-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: slideUp 0.3s ease;
+    text-align: center;
+    border: 2px solid #e63946;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-button {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+.close-button:hover {
+    color: #e63946;
+    transform: rotate(90deg);
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    color: #4ecdc4;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.movie-details {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.movie-details p {
+    font-size: 1.1rem;
+    margin: 10px 0;
+    color: #fff;
+}
+
+.movie-details strong {
+    color: #ffd93d;
+}
+
+.spin-again-button {
+    background: linear-gradient(135deg, #80ed99 0%, #57cc99 100%);
+    color: #0a0a0a;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(128, 237, 153, 0.3);
+}
+
+.spin-again-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(128, 237, 153, 0.5);
+    background: linear-gradient(135deg, #9bf5ad 0%, #6dd9b3 100%);
+}
+
+.spin-again-button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .wheel-container {
+        width: 350px;
+        height: 350px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .spin-button {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+    }
+}

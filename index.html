@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Picker Wheel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Movie List Sidebar -->
+    <div class="movie-list-sidebar">
+        <h3>Your Watchlist</h3>
+        <div id="movieList" class="movie-list"></div>
+    </div>
+
+    <div class="container">
+        <div class="username-box">
+            <label for="usernameInput">Letterboxd Input:</label>
+            <input type="text" id="usernameInput" placeholder="Username or List URL">
+            <button id="loadButton">Load Movies</button>
+
+            <div class="divider">OR</div>
+
+            <label for="manualInput">Manual Entry:</label>
+            <textarea id="manualInput" placeholder="Enter movies (one per line)&#10;Example:&#10;The Shawshank Redemption&#10;The Godfather&#10;Pulp Fiction"></textarea>
+            <button id="loadManualButton">Load Manual List</button>
+
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+
+        <header>
+            <h1>🎬 Movie Picker</h1>
+            <p>Spin the wheel to choose your next movie!</p>
+        </header>
+
+        <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas"></canvas>
+        </div>
+
+        <button id="spinButton" class="spin-button">SPIN THE WHEEL</button>
+
+        <!-- Result Modal -->
+        <div class="modal" id="resultModal">
+            <div class="modal-content">
+                <span class="close-button" id="closeButton">&times;</span>
+                <h2 id="movieTitle"></h2>
+                <button id="spinAgainButton" class="spin-again-button">Spin Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
