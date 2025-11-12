@@ -25,9 +25,27 @@ const closeButton = document.getElementById('closeButton');
 const spinAgainButton = document.getElementById('spinAgainButton');
 const movieListContainer = document.getElementById('movieList');
 
-// Set canvas size
-canvas.width = 450;
-canvas.height = 450;
+// Set canvas size based on screen size
+function setCanvasSize() {
+    if (window.innerWidth <= 400) {
+        canvas.width = 250;
+        canvas.height = 250;
+    } else if (window.innerWidth <= 768) {
+        canvas.width = 300;
+        canvas.height = 300;
+    } else {
+        canvas.width = 450;
+        canvas.height = 450;
+    }
+}
+
+setCanvasSize();
+
+// Redraw on window resize
+window.addEventListener('resize', () => {
+    setCanvasSize();
+    drawWheel();
+});
 
 // Populate movie list
 function populateMovieList() {
@@ -46,7 +64,8 @@ function populateMovieList() {
 function drawWheel() {
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
-    const radius = 215;
+    // Adjust radius based on canvas size
+    const radius = canvas.width / 2 - 35;
     const numSegments = movies.length;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
